@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #fff;
+  --foreground: #443438;
+  --accent: #ffd7d7;
+  --accent-hover: #f3b6b6;
+  --accent-foreground: #55343e;
+  --muted-foreground: #78545d;
+  --focus-color: #704550;
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'DM Serif Display', serif;
+
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 160ms ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .3;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 5px;
+}
+
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 48px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 110px;
+}
+
+.site-brand {
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 27px;
+  text-decoration: none;
+}
+
+.site-brand span {
+  color: #a45f70;
+}
+
+.sound-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--focus-color);
+}
+
+.site-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 60px 0 90px;
+}
+
+.site-footer {
+  padding: 25px 0 calc(30px + env(safe-area-inset-bottom));
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-align: center;
+}
+
+.sound-error {
+  padding: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    background: var(--accent-hover);
+  }
+}
+
+@media (max-width: 760px) {
+  .site-shell {
+    padding: 0 25px;
+  }
+
+  .site-header {
+    height: 85px;
+  }
+
+  .site-main {
+    padding: 40px 0;
+  }
+
+  .site-footer {
+    padding-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+}
